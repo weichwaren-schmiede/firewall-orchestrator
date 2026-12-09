@@ -289,7 +289,10 @@ run after a merge takes three install runners and five short Python jobs.
 - On develop and main every commit gets its own run (see [Checks after a merge](#checks-after-a-merge)).
 
 Dependabot pull requests are grouped (see `.github/dependabot.yml`): minor and patch updates of
-one directory arrive as one pull request, major updates keep a pull request of their own.
+one entry arrive as one pull request, major updates keep a pull request of their own. The pip
+requirements of the installer (`/`), the importer and `scripts/` share one entry; packages pinned in
+more than one of these files arrive as one pull request per package that bumps every file, majors
+included.
 
 GitHub runs the jobs on AWS and on Azure (`Runner Image Provisioner` in the `Set up job` log).
 AWS-hosted runners use the Ubuntu mirror `us-east-2.ec2.archive.ubuntu.com`, which is often so slow
