@@ -59,8 +59,8 @@ updates:
       # Pinned in more than one requirements file: group-by gives one PR per package that bumps
       # every file; without it, all shared pins would land in one bundle. This group has no
       # update-types, so major bumps of shared pins (e.g. cryptography 50 -> 51) are merged too.
-      # Keep this list, the security group below and the cooldown list in sync with the pins
-      # shared by at least two of the files.
+      # Keep this list and the security group below in sync with the pins shared by at least two
+      # of the files; the cooldown list below names the exceptions.
       pip-shared:
         group-by: dependency-name
         patterns:
@@ -88,11 +88,12 @@ updates:
           - "patch"
     # The shared pins get one PR per package instead of joining the minor/patch bundle, so they
     # wait 30 days like ruff to limit CI load. Cooldown does not delay security updates.
+    # cryptography is left out on purpose: it keeps Dependabot's default cooldown, as before the
+    # installer requirements moved into this entry.
     cooldown:
       default-days: 30
       include:
         - "ruff"
-        - "cryptography"
         - "graphql-core"
         - "netaddr"
         - "requests"
